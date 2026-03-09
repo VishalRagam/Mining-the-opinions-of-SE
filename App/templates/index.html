@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home - Mining the Opinions</title>
+  <!-- Bootstrap 5.3.2 CDN -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* --- Light Gradient Goti Theme --- */
+    body {
+      background: linear-gradient(135deg, #f9f9ff 0%, #e0f7fa 50%, #fce4ec 100%);
+      min-height: 100vh;
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      color: #333;
+    }
+
+    /* Navbar */
+    .navbar {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    }
+
+    .navbar-brand {
+      color: #0078d7 !important;
+      font-weight: 700;
+      font-size: 1.5rem;
+    }
+
+    .navbar-nav .nav-link {
+      color: #333 !important;
+      font-weight: 500;
+      transition: color 0.3s ease;
+    }
+
+    .navbar-nav .nav-link:hover {
+      color: #0078d7 !important;
+    }
+
+    /* Hero Section */
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      min-height: 90vh;
+      padding: 2rem;
+    }
+
+    .hero h1 {
+      font-weight: 700;
+      background: linear-gradient(90deg, #0078d7, #00bfa5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      color: #555;
+      max-width: 700px;
+      margin: 1rem auto;
+    }
+
+    /* Buttons */
+    .btn-primary {
+      background: linear-gradient(90deg, #0078d7, #00bfa5);
+      border: none;
+      transition: transform 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(90deg, #0063b1, #009688);
+    }
+
+    .btn-outline-light {
+      color: #0078d7;
+      border-color: #0078d7;
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline-light:hover {
+      background: #0078d7;
+      color: #fff;
+    }
+
+    footer {
+      text-align: center;
+      padding: 1rem;
+      color: #777;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light">
+    <div class="container">
+      <a class="navbar-brand" href="{{ url_for('index') }}">Mining the Opinions</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('index') }}">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('login') }}">Login</a></li>
+          <li class="nav-item"><a class="nav-link" href="{{ url_for('register') }}">Register</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <h1 class="display-4">Mining the Opinions of Software Developers for Improved Project Insights Harnessing the Power of Transfer Learning</h1>
+    <p class="lead">Sentiment Analysis, a crucial tool for analyzing user opinions, has shown efficacy particularly
+      when tailored to specific domains. While existing research predominantly focuses on training various
+      classifiers for sentiment analysis within the software engineering (SE) domain, the outcomes often lack
+      consistency when tested across different datasets. To address this gap, this paper proposes a novel
+      approach utilizing transfer learning-based classifiers, fine-tuned and evaluated across diverse SE datasets.
+      A comprehensive study is conducted, benchmarking machine learning and deep learning classifiers for SE
+      sentiment analysis. Results indicate that transfer learning classifiers, namely GPT and BERT, outperform
+      traditional approaches. Notably, the Bert large model achieves an F1-score of 0.89 on the Stack Overflow
+      dataset, surpassing existing state-of-the-art tools. This research not only provides centralized insights but also
+      paves the way for developing more accurate domain-specific sentiment analysis tools tailored for Software
+      Engineering.</p>
+    <div class="mt-4">
+      <a href="{{ url_for('login') }}" class="btn btn-primary btn-lg me-2 shadow-sm">Login</a>
+      <a href="{{ url_for('register') }}" class="btn btn-outline-light btn-lg shadow-sm">Register</a>
+    </div>
+  </section>
+
+  <footer>
+    © 2025 Mining the Opinions. All rights reserved.
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

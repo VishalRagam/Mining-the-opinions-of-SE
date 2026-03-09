@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+{% block title %}Predict Priority{% endblock %}
+
+{% block content %}
+<div class="container mt-5 mb-5" style="max-width: 800px;">
+  <div class="card shadow-lg border-0 rounded-4">
+    <div class="card-body p-4">
+      <h2 class="text-center mb-4 text-primary">Predict Issue Priority</h2>
+
+      <!-- Prediction Form -->
+      <form method="POST" action="{{ url_for('predict') }}">
+        <div class="mb-3">
+          <label for="user_input" class="form-label fw-semibold">Enter Issue Description:</label>
+          <textarea 
+            class="form-control shadow-sm" 
+            id="user_input" 
+            name="user_input" 
+            rows="4" 
+            placeholder="Describe your issue or bug report here..." 
+            required>{{ user_input or '' }}</textarea>
+        </div>
+
+        <div class="text-center">
+          <button type="submit" class="btn btn-primary px-4 py-2 rounded-pill">
+            🔍 Analyze
+          </button>
+        </div>
+      </form>
+
+      <!-- Predicted Result -->
+      {% if prediction %}
+      <div class="alert alert-success mt-4 rounded-3 shadow-sm">
+        <h5 class="fw-bold mb-2">Predicted Priority:</h5>
+        <p class="fs-5 fw-semibold text-dark mb-0">{{ prediction }}</p>
+      </div>
+      {% endif %}
+
+      <!-- Probability Table -->
+      {% if label_prob_pairs %}
+      <div class="mt-4">
+        <h6 class="fw-bold text-secondary mb-2">Adjusted Class Probabilities:</h6>
+        <div class="table-responsive">
+          <table class="table table-bordered table-hover align-middle shadow-sm">
+            <thead class="table-light">
+              <tr>
+                <th scope="col">Priority Level</th>
+                <th scope="col" class="text-center">Probability</th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for label, prob in label_prob_pairs %}
+              <tr>
+                <td class="fw-medium">{{ label }}</td>
+                <td class="text-center">{{ prob }}</td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+      {% endif %}
+    </div>
+  </div>
+</div>
+{% endblock %}

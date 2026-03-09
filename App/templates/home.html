@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Mining the Opinions{% endblock %}
+
+{% block content %}
+  <style>
+    /* --- Home Page Specific Goti Theme --- */
+    body {
+      background: linear-gradient(135deg, #f9f9ff 0%, #e0f7fa 50%, #fce4ec 100%);
+      font-family: "Poppins", "Segoe UI", sans-serif;
+      color: #333;
+    }
+
+    h1, h3 {
+      background: linear-gradient(90deg, #0078d7, #00bfa5);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .card {
+      border: none;
+      border-radius: 1rem;
+      background: #fff;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+      transition: transform 0.2s ease, box-shadow 0.3s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+    }
+
+    .list-group-item {
+      border: none;
+      border-bottom: 1px solid #eee;
+      font-weight: 500;
+      color: #444;
+      padding: 0.75rem 1rem;
+    }
+
+    .btn-danger {
+      background: linear-gradient(90deg, #ff6b6b, #ff5252);
+      border: none;
+      font-weight: 600;
+      transition: transform 0.2s ease, background 0.3s ease;
+    }
+
+    .btn-danger:hover {
+      transform: translateY(-2px);
+      background: linear-gradient(90deg, #ff4d4d, #e53935);
+    }
+
+    a {
+      color: #0078d7;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    a:hover {
+      color: #00bfa5;
+      text-decoration: underline;
+    }
+
+    .text-center p {
+      color: #555;
+    }
+  </style>
+
+  {% if user %}
+    <div class="row justify-content-center mt-5">
+      <div class="col-md-6">
+        <div class="card shadow-sm">
+          <div class="card-body p-4">
+            <h3 class="text-center mb-4">👤 User Profile</h3>
+            <ul class="list-group mb-3">
+              <li class="list-group-item"><strong>Username:</strong> {{ user['username'] }}</li>
+              <li class="list-group-item"><strong>Email:</strong> {{ user['email'] }}</li>
+              <li class="list-group-item"><strong>Phone Number:</strong> {{ user['phone_number'] }}</li>
+            </ul>
+            <div class="text-center mt-3">
+              <a href="{{ url_for('logout') }}" class="btn btn-danger w-100 py-2 shadow-sm">Logout</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% else %}
+    <div class="text-center mt-5">
+      <h1 class="fw-bold mb-3">Mining the Opinions</h1>
+      <p class="lead">Please <a href="{{ url_for('login') }}">login</a> or <a href="{{ url_for('register') }}">register</a> to view your profile.</p>
+    </div>
+  {% endif %}
+{% endblock %}
