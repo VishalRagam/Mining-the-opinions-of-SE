@@ -1,0 +1,17 @@
+# Data & models
+*.csv
+*.db
+*.zip
+*.pkl
+*.joblib
+*.pt
+*.pth
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# Python
+__pycache__/
+
+# IDE
+.vscode/
