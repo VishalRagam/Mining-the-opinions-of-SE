@@ -83,5 +83,3 @@ This project aims to:
 - Production-ready inference pipeline
 
 ---
-
-## 📁 Project Structure
